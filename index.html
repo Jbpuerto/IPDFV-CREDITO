@@ -1,0 +1,641 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>IPFV & Crédito | Energía limpia fotovoltaica</title>
+<meta name="description" content="Investigación, Proyecto, Fotovoltaicos y preparación de Créditos.">
+<link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<style>
+:root{
+  --navy:#0E2038;
+  --navy2:#162B47;
+  --gold:#F5B316;
+  --cream:#F6F4EF;
+  --white:#fff;
+  --gray:#5A6472;
+  --line:#DCD8CE;
+  --blue:#2F6DB5;
+  --red:#C0392B;
+  --green:#1E8449;
+  --r:14px;
+}
+*{margin:0;padding:0;box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{font-family:'Montserrat',Arial,sans-serif;background:var(--cream);color:var(--navy);line-height:1.55;-webkit-font-smoothing:antialiased}
+img{max-width:100%;display:block}
+a{text-decoration:none;color:inherit}
+
+/* HEADER */
+header{position:sticky;top:0;z-index:100;background:rgba(14,32,56,.97);backdrop-filter:blur(8px);border-bottom:1px solid rgba(255,255,255,.08)}
+.nav{max-width:1180px;margin:0 auto;display:flex;align-items:center;justify-content:space-between;padding:12px 22px;gap:16px}
+.brand{display:flex;align-items:center;gap:12px}
+.logo-svg{height:48px;width:auto;background:#fff;padding:6px 10px;border-radius:8px}
+.brand-text{color:#fff;font-weight:700;font-size:.92rem;line-height:1.1}
+.brand-text small{display:block;font-weight:500;font-size:.68rem;opacity:.75;letter-spacing:.4px}
+.nav-links{display:flex;gap:20px;font-size:.82rem;font-weight:600;color:#E9EDF3}
+.nav-links a:hover{color:var(--gold)}
+.nav-cta{background:var(--gold);color:var(--navy);padding:10px 18px;border-radius:999px;font-weight:700;font-size:.8rem;white-space:nowrap;transition:.15s}
+.nav-cta:hover{transform:translateY(-2px);box-shadow:0 8px 18px rgba(245,179,22,.35)}
+.menu-toggle{display:none;background:none;border:0;color:#fff;font-size:1.6rem;cursor:pointer}
+.nav-links.open{display:flex;position:absolute;top:72px;left:0;right:0;background:var(--navy);flex-direction:column;padding:18px 24px;gap:14px;border-bottom:1px solid rgba(255,255,255,.1)}
+
+/* HERO */
+.hero{background:var(--navy);color:#fff;display:grid;grid-template-columns:1.05fr 1fr;min-height:560px;overflow:hidden}
+.hero-content{padding:70px 54px;display:flex;flex-direction:column;justify-content:center;gap:20px}
+.eyebrow{color:var(--gold);font-weight:700;letter-spacing:2.2px;font-size:.78rem;text-transform:uppercase}
+.hero h1{font-size:clamp(2.3rem,5vw,4rem);line-height:1.02;font-weight:800;letter-spacing:-1px}
+.hero p.lead{color:#C9D3E0;font-size:1.02rem;max-width:520px}
+.hero-actions{display:flex;flex-wrap:wrap;gap:12px;margin-top:8px}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;padding:14px 24px;border-radius:999px;font-weight:700;font-size:.88rem;cursor:pointer;transition:.15s;border:0}
+.btn-gold{background:var(--gold);color:var(--navy)}
+.btn-ghost{background:transparent;color:#fff;border:2px solid rgba(255,255,255,.35)}
+.btn:hover{transform:translateY(-2px);box-shadow:0 10px 20px rgba(0,0,0,.22)}
+.hero-media{position:relative;overflow:hidden;background:var(--navy)}
+.hero-media img{width:100%;height:100%;object-fit:cover;min-height:420px;object-position:right center}
+
+/* SECTIONS */
+section{padding:76px 22px}
+.wrap{max-width:1180px;margin:0 auto}
+.kicker{color:#9A7B12;font-weight:700;font-size:.76rem;letter-spacing:2px;text-transform:uppercase;margin-bottom:10px}
+h2.section-title{font-size:clamp(1.7rem,3.4vw,2.5rem);font-weight:800;line-height:1.12;letter-spacing:-.6px;margin-bottom:14px}
+.section-sub{color:var(--gray);font-size:1rem;max-width:740px;margin-bottom:34px}
+
+/* OPCIONES */
+.tabla-wrap{background:#fff;border-radius:var(--r);overflow:hidden;box-shadow:0 8px 30px rgba(14,32,56,.07);overflow-x:auto}
+table{width:100%;border-collapse:collapse;min-width:680px}
+thead{background:var(--navy);color:#fff}
+th,td{padding:18px 22px;text-align:left;vertical-align:top;font-size:.92rem}
+th{font-size:.8rem;letter-spacing:.8px;text-transform:uppercase;font-weight:700}
+tbody tr{border-top:1px solid #EEEAE0}
+tbody td:first-child{font-weight:700}
+tbody td{color:#3A4557}
+
+/* DISEÑO */
+.pasos{display:grid;grid-template-columns:repeat(4,1fr);gap:18px;margin-bottom:42px;position:relative}
+.pasos-line{position:absolute;top:31px;left:25px;right:25px;height:2px;background:#D8D3C7;z-index:1}
+.paso{position:relative;padding-top:6px;z-index:2}
+.paso-num{width:50px;height:50px;border-radius:50%;background:var(--navy);color:#fff;display:flex;align-items:center;justify-content:center;font-weight:800;font-size:1.05rem;margin-bottom:16px}
+.paso:last-child .paso-num{background:var(--gold);color:var(--navy)}
+.paso h3{font-size:1.1rem;font-weight:700;margin-bottom:8px}
+.paso p{color:var(--gray);font-size:.86rem}
+
+/* DOCS TÉCNICOS */
+.docs-grid{display:grid;grid-template-columns:1fr 1fr;gap:22px}
+.doc-card{background:#fff;border-radius:var(--r);box-shadow:0 8px 30px rgba(14,32,56,.07);padding:20px;overflow:hidden}
+.doc-card h4{font-size:1.02rem;font-weight:700;margin-bottom:4px}
+.doc-card p.desc{font-size:.82rem;color:var(--gray);margin-bottom:14px}
+.doc-box{border:1px solid var(--line);border-radius:10px;overflow:auto;background:#fff;padding:14px}
+.tech-table{width:100%;border-collapse:collapse;font-size:.78rem;min-width:520px}
+.tech-table th{background:var(--navy);color:#fff;padding:8px 10px;text-align:left;font-size:.7rem;text-transform:uppercase;letter-spacing:.5px}
+.tech-table td{padding:7px 10px;border-bottom:1px solid #EEEAE0;color:#2E3A4B}
+.tech-table tr:nth-child(even) td{background:#FAF9F6}
+.tech-table td.num{text-align:right;font-variant-numeric:tabular-nums;font-weight:600}
+
+/* PESTAÑAS MEMORIA */
+.tabs{display:flex;flex-wrap:wrap;gap:6px;margin-bottom:12px}
+.tab-btn{
+  background:#EEEAE0;color:var(--navy);border:0;
+  padding:8px 14px;border-radius:999px;
+  font-family:'Montserrat',sans-serif;font-weight:700;font-size:.74rem;
+  cursor:pointer;transition:.15s;
+}
+.tab-btn:hover{background:#E2DCCD}
+.tab-btn.active{background:var(--navy);color:#fff}
+.tab-panel{display:none}
+.tab-panel.active{display:block}
+
+/* COSTOS */
+.split{display:grid;grid-template-columns:.9fr 1.1fr;border-radius:var(--r);overflow:hidden;box-shadow:0 8px 30px rgba(14,32,56,.07);background:#fff}
+.split-dark{background:var(--navy);color:#fff;padding:52px 44px;display:flex;flex-direction:column;justify-content:center}
+.split-dark h2{font-size:clamp(1.9rem,3.6vw,2.7rem);font-weight:800;line-height:1.08;margin-bottom:16px}
+.split-dark p{color:#C9D3E0;font-size:.95rem}
+.split-light{padding:52px 44px}
+.split-light h3{font-size:1.4rem;font-weight:800;line-height:1.15;margin-bottom:20px}
+.check-list{list-style:none;display:flex;flex-direction:column;gap:12px;margin-bottom:24px}
+.check-list li{display:flex;gap:10px;font-size:.93rem;color:#2E3A4B}
+.check-list li::before{content:"•";color:var(--navy);font-weight:900;font-size:1.1rem}
+.note{font-size:.86rem;color:var(--gray);border-top:1px solid #EEEAE0;padding-top:18px}
+
+/* MONTAJE */
+.montaje-grid{display:grid;grid-template-columns:1.05fr 1fr;gap:44px;align-items:center}
+.steps{list-style:none;display:flex;flex-direction:column;gap:13px}
+.steps li{display:flex;gap:14px;align-items:baseline;font-size:1rem;font-weight:600}
+.steps li span{color:#9A7B12;font-weight:800;min-width:26px}
+.montaje-foto{border-radius:var(--r);overflow:hidden;box-shadow:0 14px 40px rgba(14,32,56,.16);background:var(--navy)}
+.montaje-foto img{width:100%;height:100%;object-fit:cover;min-height:420px;object-position:right center}
+
+/* CRÉDITOS */
+.credito-rows{display:flex;flex-direction:column;margin-bottom:30px}
+.credito-row{display:grid;grid-template-columns:.85fr 1.15fr;gap:24px;padding:22px 4px;border-top:1px solid var(--navy);align-items:start}
+.credito-row:last-child{border-bottom:1px solid var(--navy)}
+.credito-row h3{font-size:1.18rem;font-weight:800}
+.credito-row p{color:#3A4557;font-size:.93rem}
+.credito-doc{background:#fff;border-radius:var(--r);box-shadow:0 8px 30px rgba(14,32,56,.07);padding:22px}
+.credito-doc h4{font-size:1.02rem;font-weight:700;margin-bottom:4px}
+.credito-doc p{font-size:.82rem;color:var(--gray);margin-bottom:14px}
+
+/* POSVENTA */
+.posventa-grid{display:grid;grid-template-columns:1fr 1fr;gap:26px 40px}
+.posventa-item{border-top:2px solid var(--blue);padding-top:16px}
+.posventa-item h3{font-size:1.12rem;font-weight:800;margin-bottom:8px}
+.posventa-item p{color:var(--gray);font-size:.9rem}
+
+/* CIERRE */
+.cierre{background:var(--navy);color:#fff;padding:86px 22px}
+.cierre h2{font-size:clamp(2rem,4.4vw,3.2rem);font-weight:800;line-height:1.08;margin-bottom:18px}
+.cierre p{color:#C9D3E0;font-size:1.02rem;max-width:620px;margin-bottom:30px}
+
+/* FOOTER */
+footer{background:#0A1729;color:#9FB0C4;padding:38px 22px;font-size:.84rem}
+.footer-grid{max-width:1180px;margin:0 auto;display:flex;flex-wrap:wrap;justify-content:space-between;gap:20px;align-items:center}
+footer strong{color:#fff}
+footer a{color:var(--gold);font-weight:600}
+
+/* WHATSAPP */
+.float-wa{position:fixed;right:18px;bottom:18px;z-index:120;display:flex;flex-direction:column;gap:10px}
+.wa-btn{display:flex;align-items:center;gap:10px;background:#25D366;color:#fff;font-weight:700;font-size:.82rem;padding:11px 16px;border-radius:999px;box-shadow:0 8px 22px rgba(0,0,0,.25);transition:.15s}
+.wa-btn:hover{transform:translateY(-2px)}
+.wa-btn svg{width:20px;height:20px;fill:#fff}
+
+/* RESPONSIVE */
+@media(max-width:960px){
+  .nav-links{display:none}
+  .menu-toggle{display:block}
+  .hero{grid-template-columns:1fr}
+  .hero-content{padding:52px 24px}
+  .hero-media img{min-height:280px}
+  .pasos{grid-template-columns:1fr 1fr}
+  .pasos-line{display:none}
+  .docs-grid,.split,.montaje-grid,.posventa-grid{grid-template-columns:1fr}
+  .split-dark,.split-light{padding:38px 26px}
+  .credito-row{grid-template-columns:1fr;gap:8px}
+}
+@media(max-width:560px){
+  section{padding:54px 18px}
+  .pasos{grid-template-columns:1fr}
+  .brand img,.logo-svg{height:40px}
+  .nav-cta{display:none}
+  .float-wa{right:12px;bottom:12px}
+  .wa-btn span{display:none}
+  .wa-btn{padding:12px;border-radius:50%}
+}
+</style>
+</head>
+<body>
+
+<!-- ===== LOGO SVG REUTILIZABLE ===== -->
+<svg width="0" height="0" style="position:absolute">
+  <symbol id="logo-ipfv" viewBox="0 0 220 90">
+    <rect x="0" y="0" width="220" height="90" rx="8" fill="#ffffff"/>
+    <g transform="translate(58,8)">
+      <polygon points="10,0 92,0 102,34 2,34" fill="#1B4B8A"/>
+      <line x1="38" y1="0" x2="36" y2="34" stroke="#fff" stroke-width="2"/>
+      <line x1="66" y1="0" x2="68" y2="34" stroke="#fff" stroke-width="2"/>
+      <line x1="4" y1="17" x2="98" y2="17" stroke="#fff" stroke-width="2"/>
+      <circle cx="96" cy="2" r="15" fill="#F5B316"/>
+      <text x="89" y="9" font-family="Montserrat,Arial" font-size="21" font-weight="800" fill="#1B4B8A">$</text>
+    </g>
+    <text x="110" y="72" text-anchor="middle" font-family="Montserrat,Arial" font-size="26" font-weight="800" fill="#123E7A">IPFV <tspan fill="#F5B316">&amp;</tspan> Crédito</text>
+  </symbol>
+</svg>
+
+<header>
+  <div class="nav">
+    <a href="#portada" class="brand">
+      <svg class="logo-svg"><use href="#logo-ipfv"/></svg>
+      <span class="brand-text">IPFV &amp; Crédito<small>Energía limpia fotovoltaica</small></span>
+    </a>
+    <nav class="nav-links">
+      <a href="#opciones">Opciones</a>
+      <a href="#diseno">Diseño</a>
+      <a href="#costos">Costos</a>
+      <a href="#montaje">Montaje</a>
+      <a href="#creditos">Créditos</a>
+      <a href="#posventa">Posventa</a>
+    </nav>
+    <a class="nav-cta" href="#cierre">Solicitar visita</a>
+    <button class="menu-toggle" onclick="document.querySelector('.nav-links').classList.toggle('open')">☰</button>
+  </div>
+</header>
+
+<section id="portada" class="hero">
+  <div class="hero-content">
+    <div style="margin-bottom:6px">
+      <svg style="height:64px;width:auto;background:#fff;padding:6px 10px;border-radius:8px"><use href="#logo-ipfv"/></svg>
+    </div>
+    <span class="eyebrow">Propuesta de proyecto</span>
+    <h1>Energía limpia fotovoltaica</h1>
+    <p class="lead">Opciones, costo, montaje, financiamiento y posventa en un mismo plan.</p>
+    <div class="hero-actions">
+      <a class="btn btn-gold" href="https://wa.me/50761953913?text=Hola%2C%20vi%20su%20web%20y%20quiero%20informaci%C3%B3n%20sobre%20instalaci%C3%B3n%20de%20paneles%20solares" target="_blank" rel="noopener">WhatsApp Panamá</a>
+      <a class="btn btn-gold" href="https://wa.me/5353370726?text=Hola%2C%20vi%20su%20web%20y%20quiero%20informaci%C3%B3n%20sobre%20instalaci%C3%B3n%20de%20paneles%20solares" target="_blank" rel="noopener">WhatsApp Cuba</a>
+      <a class="btn btn-ghost" href="mailto:jbpuerto5310@gmail.com">Escribir por email</a>
+    </div>
+  </div>
+  <div class="hero-media">
+    <img src="img/portada.jpg" alt="Instaladores montando paneles solares">
+  </div>
+</section>
+
+<section id="opciones">
+  <div class="wrap">
+    <span class="kicker">01 · Opciones</span>
+    <h2 class="section-title">Tres caminos según cómo use la energía</h2>
+    <p class="section-sub">Elegimos el sistema según su consumo, su red eléctrica y lo que necesita respaldar.</p>
+    <div class="tabla-wrap">
+      <table>
+        <thead><tr><th>Sistema</th><th>Cuándo conviene</th><th>Qué incluye</th></tr></thead>
+        <tbody>
+          <tr><td>Conectado a la red</td><td>Reducir la factura de electricidad con una red estable</td><td>Paneles, inversor de conexión a red y protecciones</td></tr>
+          <tr><td>Híbrido con baterías</td><td>Tener respaldo ante cortes de la red</td><td>Lo anterior más baterías y gestión de carga</td></tr>
+          <tr><td>Autónomo</td><td>Lugares sin red o uso remoto</td><td>Paneles, baterías, regulador y respaldo propio</td></tr>
+        </tbody>
+      </table>
+    </div>
+  </div>
+</section>
+
+<section id="diseno">
+  <div class="wrap">
+    <span class="kicker">02 · Diseño</span>
+    <h2 class="section-title">Diseñamos según su caso, no como una plantilla fija de kW a instalar</h2>
+    <div class="pasos">
+      <div class="pasos-line"></div>
+      <div class="paso"><div class="paso-num">1</div><h3>Consumo</h3><p>Revisamos sus facturas y sus hábitos de uso de la energía y potencias de cada uno de los equipos eléctricos a incluir en la instalación.</p></div>
+      <div class="paso"><div class="paso-num">2</div><h3>Techo</h3><p>Medimos orientación, inclinación, sombras y la resistencia de la estructura.</p></div>
+      <div class="paso"><div class="paso-num">3</div><h3>Sistema</h3><p>Calculamos potencia, baterías y equipos que su caso necesita.</p></div>
+      <div class="paso"><div class="paso-num">4</div><h3>Propuesta</h3><p>Le entregamos el diseño, las cifras de producción y el presupuesto.</p></div>
+    </div>
+
+    <div class="docs-grid">
+      <!-- ESQUEMA UNIFILAR -->
+      <div class="doc-card">
+        <h4>Esquema unifilar del proyecto</h4>
+        <p class="desc">Diagrama eléctrico de conexión, protecciones y puesta a tierra.</p>
+        <div class="doc-box">
+          <svg viewBox="0 0 900 330" style="width:100%;height:auto" role="img" aria-label="Esquema unifilar">
+            <rect width="900" height="330" fill="#fff"/>
+            <line x1="40" y1="120" x2="860" y2="120" stroke="#C0392B" stroke-width="4"/>
+            <text x="40" y="142" font-family="Montserrat" font-size="11" fill="#C0392B" font-weight="700">BARRA DC - 48 V (Bus Fotovoltaico)</text>
+            <rect x="60" y="30" width="80" height="50" fill="#fff" stroke="#C0392B" stroke-width="2"/>
+            <line x1="60" y1="30" x2="140" y2="80" stroke="#C0392B" stroke-width="2"/>
+            <line x1="140" y1="30" x2="60" y2="80" stroke="#C0392B" stroke-width="2"/>
+            <line x1="100" y1="80" x2="100" y2="120" stroke="#C0392B" stroke-width="2"/>
+            <text x="60" y="100" font-family="Montserrat" font-size="9" fill="#C0392B">Generación FV (+ / -)</text>
+            <text x="60" y="112" font-family="Montserrat" font-size="8" fill="#C0392B">Paneles: 40 × Longi 620W</text>
+            <text x="180" y="35" font-family="Montserrat" font-size="9" fill="#C0392B" font-weight="700">Config. Strings:</text>
+            <text x="180" y="47" font-family="Montserrat" font-size="8" fill="#C0392B">7 × 6 series</text>
+            <text x="180" y="58" font-family="Montserrat" font-size="8" fill="#C0392B">Voc string: 300.9 V DC</text>
+            <rect x="260" y="55" width="40" height="16" fill="#fff" stroke="#C0392B" stroke-width="2"/>
+            <line x1="280" y1="71" x2="280" y2="120" stroke="#C0392B" stroke-width="2"/>
+            <text x="245" y="48" font-family="Montserrat" font-size="8" fill="#C0392B">Fusible String 15 A</text>
+            <rect x="380" y="40" width="50" height="40" fill="#fff" stroke="#C0392B" stroke-width="2"/>
+            <line x1="390" y1="55" x2="420" y2="65" stroke="#C0392B" stroke-width="2"/>
+            <line x1="405" y1="80" x2="405" y2="120" stroke="#C0392B" stroke-width="2"/>
+            <text x="370" y="32" font-family="Montserrat" font-size="8" fill="#C0392B">Breaker DC 125 A</text>
+            <text x="380" y="95" font-family="Montserrat" font-size="8" fill="#C0392B">Voltaje: 346.04 V</text>
+            <rect x="520" y="40" width="50" height="40" fill="#fff" stroke="#C0392B" stroke-width="2"/>
+            <line x1="530" y1="45" x2="560" y2="75" stroke="#C0392B" stroke-width="2"/>
+            <line x1="545" y1="80" x2="545" y2="120" stroke="#C0392B" stroke-width="2"/>
+            <text x="510" y="32" font-family="Montserrat" font-size="8" fill="#C0392B">SPD DC Ucpv 416 V</text>
+            <rect x="650" y="20" width="110" height="70" fill="#DCE6F5" stroke="#2F6DB5" stroke-width="2"/>
+            <text x="675" y="42" font-family="Montserrat" font-size="11" fill="#2F6DB5" font-weight="700">INVERSOR</text>
+            <text x="665" y="58" font-family="Montserrat" font-size="8" fill="#2F6DB5">2 × Luxpower SNA-US-15K</text>
+            <text x="665" y="70" font-family="Montserrat" font-size="8" fill="#2F6DB5">Potencia: 15 kW · Salida: 220 V</text>
+            <line x1="705" y1="90" x2="705" y2="230" stroke="#2F6DB5" stroke-width="2"/>
+            <rect x="150" y="170" width="90" height="50" fill="#fff" stroke="#C0392B" stroke-width="2"/>
+            <line x1="195" y1="170" x2="195" y2="120" stroke="#C0392B" stroke-width="2"/>
+            <text x="155" y="190" font-family="Montserrat" font-size="8" fill="#C0392B">Baterías: 18 × 5.12 kWh</text>
+            <text x="155" y="202" font-family="Montserrat" font-size="8" fill="#C0392B">Voltaje: 48 V</text>
+            <line x1="40" y1="230" x2="860" y2="230" stroke="#2F6DB5" stroke-width="4"/>
+            <text x="40" y="252" font-family="Montserrat" font-size="11" fill="#2F6DB5" font-weight="700">BARRA AC - 220 V - Monofásico (Bus de Salida)</text>
+            <rect x="430" y="170" width="50" height="40" fill="#fff" stroke="#2F6DB5" stroke-width="2"/>
+            <line x1="440" y1="185" x2="470" y2="195" stroke="#2F6DB5" stroke-width="2"/>
+            <line x1="455" y1="210" x2="455" y2="230" stroke="#2F6DB5" stroke-width="2"/>
+            <text x="415" y="162" font-family="Montserrat" font-size="8" fill="#2F6DB5">Breaker AC: 250 A</text>
+            <text x="415" y="222" font-family="Montserrat" font-size="8" fill="#2F6DB5">Voltaje: 170.45 V</text>
+            <rect x="560" y="170" width="50" height="40" fill="#fff" stroke="#2F6DB5" stroke-width="2"/>
+            <text x="572" y="194" font-family="Montserrat" font-size="11" fill="#2F6DB5" font-weight="700">RCD</text>
+            <line x1="585" y1="210" x2="585" y2="230" stroke="#2F6DB5" stroke-width="2"/>
+            <text x="555" y="162" font-family="Montserrat" font-size="8" fill="#2F6DB5">RCD: 250 A · Tipo A</text>
+            <circle cx="720" cy="190" r="22" fill="#fff" stroke="#2F6DB5" stroke-width="2"/>
+            <text x="705" y="194" font-family="Montserrat" font-size="9" fill="#2F6DB5" font-weight="700">kWh</text>
+            <line x1="720" y1="212" x2="720" y2="230" stroke="#2F6DB5" stroke-width="2"/>
+            <text x="700" y="162" font-family="Montserrat" font-size="8" fill="#2F6DB5">Medidor UNE</text>
+            <rect x="770" y="170" width="80" height="40" fill="#DCE6F5" stroke="#2F6DB5" stroke-width="2"/>
+            <text x="782" y="188" font-family="Montserrat" font-size="8" fill="#2F6DB5" font-weight="700">ACOMETIDA</text>
+            <text x="782" y="200" font-family="Montserrat" font-size="8" fill="#2F6DB5">220 V · Monofásico</text>
+            <line x1="810" y1="210" x2="810" y2="230" stroke="#2F6DB5" stroke-width="2"/>
+            <line x1="300" y1="230" x2="300" y2="290" stroke="#1E8449" stroke-width="2"/>
+            <line x1="270" y1="290" x2="330" y2="290" stroke="#1E8449" stroke-width="2"/>
+            <line x1="280" y1="298" x2="320" y2="298" stroke="#1E8449" stroke-width="2"/>
+            <line x1="290" y1="306" x2="310" y2="306" stroke="#1E8449" stroke-width="2"/>
+            <text x="40" y="325" font-family="Montserrat" font-size="9" fill="#1E8449" font-weight="700">SISTEMA DE PUESTA A TIERRA (EGC)</text>
+          </svg>
+        </div>
+      </div>
+
+      <!-- MEMORIA TÉCNICA COMPLETA -->
+      <div class="doc-card">
+        <h4>Memoria técnica consolidada</h4>
+        <p class="desc">Dimensionamiento, materiales, aterramiento, montaje y carga rápida.</p>
+
+        <div class="tabs">
+          <button class="tab-btn active" onclick="showTab('dim', this)">Dimensionamiento</button>
+          <button class="tab-btn" onclick="showTab('mat', this)">Materiales</button>
+          <button class="tab-btn" onclick="showTab('tie', this)">Aterramiento</button>
+          <button class="tab-btn" onclick="showTab('mon', this)">Montaje</button>
+          <button class="tab-btn" onclick="showTab('car', this)">Carga rápida</button>
+        </div>
+
+        <div id="tab-dim" class="tab-panel active doc-box" style="max-height:340px;overflow:auto">
+          <table class="tech-table">
+            <thead><tr><th>No.</th><th>Concepto</th><th>Valor</th><th>UM</th></tr></thead>
+            <tbody>
+              <tr><td>1</td><td>Cantidad de locales</td><td class="num">4</td><td>U</td></tr>
+              <tr><td>2</td><td>Energía total diaria</td><td class="num">363.755</td><td>kWh/día</td></tr>
+              <tr><td>3</td><td>Potencia nominal total</td><td class="num">73.958</td><td>kW</td></tr>
+              <tr><td>4</td><td>Pico máximo individual</td><td class="num">121.792</td><td>kW</td></tr>
+              <tr><td>5</td><td>Pico total al arrancar juntos</td><td class="num">249.505</td><td>kW</td></tr>
+              <tr><td>6</td><td>HSP (Horas Sol Pico)</td><td class="num">4.8</td><td>—</td></tr>
+              <tr><td>7</td><td>PR (Performance Ratio)</td><td class="num">0.78</td><td>—</td></tr>
+              <tr><td>8</td><td>Potencia array necesaria</td><td class="num">97.157</td><td>kWp</td></tr>
+              <tr><td>9</td><td>Potencia módulo</td><td class="num">620</td><td>W</td></tr>
+              <tr><td>10</td><td>N° de paneles</td><td class="num">157.000</td><td>U</td></tr>
+              <tr><td>11</td><td>Días de autonomía</td><td class="num">0.8</td><td>—</td></tr>
+              <tr><td>12</td><td>DoD batería</td><td class="num">0.85890411</td><td>—</td></tr>
+              <tr><td>13</td><td>Eficiencia batería</td><td class="num">0.95</td><td>—</td></tr>
+            </tbody>
+          </table>
+        </div>
+
+        <div id="tab-mat" class="tab-panel doc-box" style="max-height:340px;overflow:auto">
+          <table class="tech-table">
+            <thead><tr><th>Categoría</th><th>Concepto / Material / Marca</th><th>Cantidad</th><th>UM</th></tr></thead>
+            <tbody>
+              <tr><td>Panel</td><td>Longi 620W</td><td class="num">156</td><td>U</td></tr>
+              <tr><td>Batería</td><td>EG4 LL-S</td><td class="num">43</td><td>U</td></tr>
+              <tr><td>Batería</td><td>EcoFlow PowerOcean 5 kWh</td><td class="num">30</td><td>U</td></tr>
+              <tr><td>Inversor</td><td>Luxpower SNA-US-15K</td><td class="num">2</td><td>U</td></tr>
+              <tr><td>Inversor</td><td>Fox ESS H3-100-Plus</td><td class="num">1</td><td>U</td></tr>
+              <tr><td>Inversor</td><td>Connera BEYOND</td><td class="num">2</td><td>U</td></tr>
+              <tr><td>Inversor</td><td>GoodWe GW10K-ES-C10</td><td class="num">1</td><td>U</td></tr>
+              <tr><td>Breaker DC</td><td>CHINT NM8NDC-125 (ajustado)</td><td class="num">17</td><td>U</td></tr>
+              <tr><td>Fusible DC</td><td>Fusible 15 A</td><td class="num">17</td><td>U</td></tr>
+              <tr><td>SPD DC</td><td>CNLONQ LD1-40PV (2P)</td><td class="num">6</td><td>U</td></tr>
+              <tr><td>SPD DC</td><td>CNLONQ LD1-40PV (3P)</td><td class="num">4</td><td>U</td></tr>
+              <tr><td>Breaker AC</td><td>Schneider NSX250F</td><td class="num">2</td><td>U</td></tr>
+              <tr><td>Breaker AC</td><td>Schneider NSX630F</td><td class="num">1</td><td>U</td></tr>
+              <tr><td>RCD</td><td>Schneider NSX250F</td><td class="num">2</td><td>U</td></tr>
+              <tr><td>RCD</td><td>Schneider NSX630F</td><td class="num">1</td><td>U</td></tr>
+              <tr><td>SPD AC</td><td>Schneider iPRD40</td><td class="num">3</td><td>U</td></tr>
+              <tr><td>Cable DC</td><td>16 mm²</td><td class="num">25</td><td>m</td></tr>
+              <tr><td>Cable DC</td><td>10 mm²</td><td class="num">25</td><td>m</td></tr>
+              <tr><td>Cable DC</td><td>4 mm²</td><td class="num">50</td><td>m</td></tr>
+              <tr><td>Cable AC</td><td>95 mm²</td><td class="num">40</td><td>m</td></tr>
+              <tr><td>Cable AC</td><td>185 mm²</td><td class="num">20</td><td>m</td></tr>
+              <tr><td>Cable AC</td><td>16 mm²</td><td class="num">20</td><td>m</td></tr>
+              <tr><td>Cable EGC</td><td>Paneles 16 mm²</td><td class="num">25</td><td>m</td></tr>
+              <tr><td>Cable EGC</td><td>Banco 2x240 mm²</td><td class="num">2</td><td>m</td></tr>
+              <tr><td>Cable EGC</td><td>AC 95 mm²</td><td class="num">40</td><td>m</td></tr>
+              <tr><td>Cable EGC</td><td>Paneles 10 mm²</td><td class="num">25</td><td>m</td></tr>
+              <tr><td>Cable EGC</td><td>Banco 50 mm²</td><td class="num">2</td><td>m</td></tr>
+              <tr><td>Cable EGC</td><td>AC 185 mm²</td><td class="num">20</td><td>m</td></tr>
+              <tr><td>Cable EGC</td><td>Paneles 4 mm²</td><td class="num">50</td><td>m</td></tr>
+              <tr><td>Cable EGC</td><td>Banco 300 mm²</td><td class="num">2</td><td>m</td></tr>
+              <tr><td>Cable EGC</td><td>Banco 95 mm²</td><td class="num">2</td><td>m</td></tr>
+              <tr><td>Cable EGC</td><td>AC 16 mm²</td><td class="num">20</td><td>m</td></tr>
+              <tr><td>Kit Conector MC4</td><td>Genérico Kit 8 pares (imagen)</td><td class="num">4</td><td>kits</td></tr>
+              <tr><td>Empalmes MC4</td><td>Pares de Empalme</td><td class="num">3351</td><td>U</td></tr>
+              <tr><td>Caja / Tablero</td><td>36 Módulos</td><td class="num">2</td><td>U</td></tr>
+              <tr><td>Caja / Tablero</td><td>24 Módulos</td><td class="num">1</td><td>U</td></tr>
+              <tr><td>Caja / Tablero</td><td>18 Módulos</td><td class="num">1</td><td>U</td></tr>
+              <tr><td>Módulos DIN</td><td>Módulos DIN DC</td><td class="num">62</td><td>U</td></tr>
+              <tr><td>Módulos DIN</td><td>Módulos DIN AC</td><td class="num">40</td><td>U</td></tr>
+            </tbody>
+          </table>
+        </div>
+
+        <div id="tab-tie" class="tab-panel doc-box" style="max-height:340px;overflow:auto">
+          <table class="tech-table">
+            <thead><tr><th>Categoría</th><th>Concepto</th><th>Valor</th><th>UM</th></tr></thead>
+            <tbody>
+              <tr><td>Aterramiento</td><td>N° de locales (con sistema solar)</td><td class="num">4</td><td>ud</td></tr>
+              <tr><td>Aterramiento</td><td>Deltas por local</td><td class="num">2</td><td>ud</td></tr>
+              <tr><td>Aterramiento</td><td>Varillas por delta</td><td class="num">3</td><td>ud</td></tr>
+              <tr><td>Aterramiento</td><td>Total de varillas</td><td class="num">24</td><td>ud</td></tr>
+              <tr><td>Aterramiento</td><td>Longitud de varilla (m)</td><td class="num">2</td><td>m</td></tr>
+              <tr><td>Aterramiento</td><td>Separación entre deltas (m)</td><td class="num">5</td><td>m</td></tr>
+              <tr><td>Aterramiento</td><td>Cable de unión entre deltas (m)</td><td class="num">20</td><td>m</td></tr>
+              <tr><td>Material Tierra</td><td>Varilla de cobre (2 m)</td><td class="num">24</td><td>ud</td></tr>
+              <tr><td>Material Tierra</td><td>Conector de varilla (abrazadera)</td><td class="num">24</td><td>ud</td></tr>
+              <tr><td>Material Tierra</td><td>Cable trenzado 25 mm² (delta)</td><td class="num">60</td><td>m</td></tr>
+              <tr><td>Material Tierra</td><td>Cable trenzado 25 mm² (unión deltas)</td><td class="num">20</td><td>m</td></tr>
+              <tr><td>Material Tierra</td><td>Terminales de compresión 25 mm²</td><td class="num">48</td><td>ud</td></tr>
+              <tr><td>Material Tierra</td><td>Lámina de cobre (barra principal)</td><td class="num">4</td><td>ud</td></tr>
+              <tr><td>Material Tierra</td><td>Regleta de verificación (punto de prueba)</td><td class="num">4</td><td>ud</td></tr>
+              <tr><td>Material Tierra</td><td>WEEB Lug (arandela de aterramiento)</td><td class="num">314</td><td>ud</td></tr>
+              <tr><td>Material Tierra</td><td>Abrazadera de tierra para riel</td><td class="num">157</td><td>ud</td></tr>
+              <tr><td>Material Tierra</td><td>Cable EGC DC (4 AWG / 25 mm²)</td><td class="num">100</td><td>m</td></tr>
+              <tr><td>Material Tierra</td><td>Cable EGC AC (16 mm²)</td><td class="num">80</td><td>m</td></tr>
+              <tr><td>Material Tierra</td><td>Bentonita (saco 25 kg)</td><td class="num">16</td><td>saco</td></tr>
+            </tbody>
+          </table>
+        </div>
+
+        <div id="tab-mon" class="tab-panel doc-box" style="max-height:340px;overflow:auto">
+          <table class="tech-table">
+            <thead><tr><th>Categoría</th><th>Concepto</th><th>Cantidad</th><th>UM</th></tr></thead>
+            <tbody>
+              <tr><td>Montaje</td><td>Terminales para cables</td><td class="num">92</td><td>U</td></tr>
+              <tr><td>Montaje</td><td>Tornillos y tuercas</td><td class="num">624</td><td>U</td></tr>
+              <tr><td>Montaje</td><td>Arandelas</td><td class="num">1248</td><td>U</td></tr>
+              <tr><td>Montaje</td><td>Bridas Plásticas</td><td class="num">1560</td><td>U</td></tr>
+              <tr><td>Montaje</td><td>Grapas</td><td class="num">55</td><td>U</td></tr>
+              <tr><td>Montaje</td><td>Expansiones mecánicas y de plástico</td><td class="num">668</td><td>U</td></tr>
+            </tbody>
+          </table>
+        </div>
+
+        <div id="tab-car" class="tab-panel doc-box" style="max-height:340px;overflow:auto">
+          <table class="tech-table">
+            <thead><tr><th>Uso</th><th>Elemento</th><th>Especificación</th></tr></thead>
+            <tbody>
+              <tr><td>Autos (1 U)</td><td>Cargador</td><td>Wallbox AC 7 kW (32A) o 11 kW (16A trifásico)</td></tr>
+              <tr><td>Autos</td><td>Conector</td><td>Tipo 2 (Mennekes) — estándar en Cuba y Europa</td></tr>
+              <tr><td>Autos</td><td>Cable alimentación</td><td>3×6 mm² (7 kW mono) o 5×6 mm² (11 kW trifásico)</td></tr>
+              <tr><td>Autos</td><td>Breaker</td><td>40A curva C (7 kW) o 32A trifásico (11 kW)</td></tr>
+              <tr><td>Autos</td><td>Diferencial</td><td>40A/30mA Tipo A (o Tipo B si el wallbox lo exige)</td></tr>
+              <tr><td>Autos</td><td>Puesta a tierra</td><td>Varilla copperweld + cable 16 mm² verde/amarillo</td></tr>
+              <tr><td>Triciclos/motorinas/bicis (9 U)</td><td>Cargador</td><td>1.5–2 kW, salida 60V/72V/84V, 10–15A</td></tr>
+              <tr><td>Triciclos</td><td>Conector</td><td>XLR 3 pines, GX16, Anderson o terminales directas</td></tr>
+              <tr><td>Triciclos</td><td>Cable salida</td><td>2×2.5 mm² o 2×4 mm²</td></tr>
+              <tr><td>Triciclos</td><td>Cable alimentación</td><td>3×2.5 mm² (para 2 kW)</td></tr>
+              <tr><td>Triciclos</td><td>Breaker</td><td>16A curva C por toma</td></tr>
+              <tr><td>Triciclos</td><td>Diferencial</td><td>25A/30mA Tipo A (uno por grupo de 2 tomas)</td></tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="costos">
+  <div class="wrap">
+    <div class="split">
+      <div class="split-dark">
+        <h2>Cada partida, a la vista</h2>
+        <p>Usted compara cada equipo y cada servicio antes de decidir.</p>
+      </div>
+      <div class="split-light">
+        <h3>Qué incluye el costo de suministro</h3>
+        <ul class="check-list">
+          <li>Paneles fotovoltaicos según la potencia instalada</li>
+          <li>Inversor y su instalación</li>
+          <li>Estructura de montaje y anclajes al techo</li>
+          <li>Cableado, protecciones y puesta a tierra</li>
+          <li>Baterías, si su sistema las necesita</li>
+          <li>Equipos de medición y contadores</li>
+        </ul>
+        <p class="note">Si acepta la propuesta, nos encargamos de todos los trámites necesarios después del levantamiento de su techo, para que su energía venga de una instalación fotovoltaica a la medida de sus necesidades. El presupuesto llega desglosado, partida por partida.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="montaje">
+  <div class="wrap">
+    <div class="montaje-grid">
+      <div>
+        <span class="kicker">03 · Montaje</span>
+        <h2 class="section-title">Montaje en cinco etapas</h2>
+        <p class="section-sub">Una cuadrilla técnica trabaja sobre su techo con un orden fijo y verificaciones en cada paso.</p>
+        <ol class="steps">
+          <li><span>1</span> Revisión de la estructura del techo</li>
+          <li><span>2</span> Anclajes y rieles de montaje</li>
+          <li><span>3</span> Colocación de los paneles</li>
+          <li><span>4</span> Conexión eléctrica e inversor</li>
+          <li><span>5</span> Pizarra de control y sistema de tierra</li>
+          <li><span>6</span> Pruebas y puesta en marcha</li>
+        </ol>
+      </div>
+      <div class="montaje-foto">
+        <img src="img/montaje.jpg" alt="Instaladores montando paneles solares">
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="creditos">
+  <div class="wrap">
+    <span class="kicker">04 · Créditos</span>
+    <h2 class="section-title">Financiamiento para empezar sin pagar de golpe</h2>
+    <div class="credito-rows">
+      <div class="credito-row"><h3>Pago de contado</h3><p>Instalación completa desde el primer día, sin intereses de financiamiento.</p></div>
+      <div class="credito-row"><h3>Crédito bancario</h3><p>Cuotas fijas con el banco de su preferencia. Le orientamos con la documentación.</p></div>
+      <div class="credito-row"><h3>Plan con el proveedor</h3><p>Acuerdo directo de pagos, según la disponibilidad y el proyecto.</p></div>
+    </div>
+    <p class="note" style="margin-bottom:26px">Si acepta la propuesta, tramitamos toda la documentación después del levantamiento de su techo, para que la instalación fotovoltaica quede a la medida de sus necesidades. Las condiciones del crédito dependen de cada banco y de su perfil.</p>
+
+    <div class="credito-doc">
+      <h4>Flujo de caja del proyecto</h4>
+      <p>Análisis de ahorro, venta de excedentes y flujo operativo del sistema.</p>
+      <div class="doc-box" style="max-height:360px;overflow:auto">
+        <table class="tech-table">
+          <thead><tr><th>No.</th><th>Concepto</th><th>Valor / Fórmula</th></tr></thead>
+          <tbody>
+            <tr><td>1</td><td>TOTAL PROYECTO</td><td class="num">297,320.03</td></tr>
+            <tr><td>2</td><td>Tasa de cambio (CUP/USD)</td><td class="num">960.00</td></tr>
+            <tr><td>3</td><td>Inversión en CUP</td><td class="num">285,427,228.80</td></tr>
+            <tr><td>4</td><td>Energía diaria (kWh)</td><td class="num">121.792</td></tr>
+            <tr><td>5</td><td>Energía anual generada (kWh)</td><td class="num">44,454.080</td></tr>
+            <tr><td>6</td><td>Porcentaje autoconsumo</td><td class="num">0.85</td></tr>
+            <tr><td>7</td><td>Porcentaje excedente</td><td class="num">0.15</td></tr>
+            <tr><td>8</td><td>Tarifa promedio consumo (CUP/kWh)</td><td class="num">3</td></tr>
+            <tr><td>9</td><td>Tarifa venta excedente (CUP/kWh)</td><td class="num">90</td></tr>
+            <tr><td>10</td><td>Ahorro anual autoconsumo (CUP)</td><td class="num">113,357.90</td></tr>
+            <tr><td>11</td><td>Ingreso anual venta excedentes (CUP)</td><td class="num">600,130.08</td></tr>
+            <tr><td>12</td><td>Ingreso total año 1 (CUP)</td><td class="num">713,487.98</td></tr>
+            <tr><td>13</td><td>O&amp;M anual (USD)</td><td class="num">6.19</td></tr>
+            <tr><td>14</td><td>O&amp;M anual (CUP)</td><td class="num">5,946.40</td></tr>
+            <tr><td>15</td><td>Incremento anual ingresos FV</td><td class="num">3%</td></tr>
+            <tr><td>16</td><td>Incremento anual O&amp;M</td><td class="num">2%</td></tr>
+          </tbody>
+        </table>
+
+        <table class="tech-table" style="margin-top:16px">
+          <thead><tr><th>Año</th><th>Ahorro autoconsumo</th><th>Venta excedentes</th><th>O&amp;M</th><th>Flujo neto</th><th>Flujo acumulado</th></tr></thead>
+          <tbody>
+            <tr><td>1</td><td class="num">113,357.90</td><td class="num">600,130.08</td><td class="num">-6.19</td><td class="num">713,481.79</td><td class="num">-284,713,747.01</td></tr>
+            <tr><td>2</td><td class="num">116,758.64</td><td class="num">618,133.98</td><td class="num">-6.32</td><td class="num">734,886.31</td><td class="num">-283,978,860.70</td></tr>
+            <tr><td>3</td><td class="num">120,261.40</td><td class="num">636,678.00</td><td class="num">-6.44</td><td class="num">756,932.96</td><td class="num">-283,221,927.75</td></tr>
+            <tr><td>4</td><td class="num">123,869.24</td><td class="num">655,778.34</td><td class="num">-6.57</td><td class="num">779,641.01</td><td class="num">-282,442,286.74</td></tr>
+            <tr><td>5</td><td class="num">127,585.32</td><td class="num">675,451.69</td><td class="num">-6.70</td><td class="num">803,030.31</td><td class="num">-281,639,256.43</td></tr>
+            <tr><td>6</td><td class="num">131,412.88</td><td class="num">695,715.24</td><td class="num">-6.84</td><td class="num">827,121.28</td><td class="num">-280,812,135.15</td></tr>
+            <tr><td>7</td><td class="num">135,355.27</td><td class="num">716,586.70</td><td class="num">-6.98</td><td class="num">851,934.99</td><td class="num">-279,960,200.16</td></tr>
+            <tr><td>8</td><td class="num">139,415.92</td><td class="num">738,084.30</td><td class="num">-7.12</td><td class="num">877,493.11</td><td class="num">-279,082,707.05</td></tr>
+            <tr><td>9</td><td class="num">143,598.40</td><td class="num">760,226.83</td><td class="num">-7.26</td><td class="num">903,817.97</td><td class="num">-278,178,889.07</td></tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="posventa">
+  <div class="wrap">
+    <span class="kicker">05 · Posventa</span>
+    <h2 class="section-title">Seguimos con usted después del encendido</h2>
+    <div class="posventa-grid">
+      <div class="posventa-item"><h3>Monitoreo de producción</h3><p>Seguimos cuánta energía genera su sistema y le avisamos si algo baja.</p></div>
+      <div class="posventa-item"><h3>Limpieza y revisión periódica</h3><p>Visitas programadas para mantener paneles, conexiones y protecciones.</p></div>
+      <div class="posventa-item"><h3>Atención técnica</h3><p>Un equipo que responde cuando lo necesita, con el historial de su instalación.</p></div>
+      <div class="posventa-item"><h3>Garantía de los equipos</h3><p>Cobertura según el fabricante de cada equipo: paneles, inversor y batería.</p></div>
+    </div>
+  </div>
+</section>
+
+<section id="cierre" class="cierre">
+  <div class="wrap">
+    <h2>El siguiente paso es visitar su techo</h2>
+    <p>Medimos el techo, revisamos su consumo y preparamos una propuesta a su medida.</p>
+    <div class="hero-actions">
+      <a class="btn btn-gold" href="https://wa.me/50761953913?text=Hola%2C%20vi%20su%20web%20y%20quiero%20solicitar%20una%20visita%20t%C3%A9cnica%20para%20paneles%20solares" target="_blank" rel="noopener">Solicitar visita técnica · Panamá</a>
+      <a class="btn btn-gold" href="https://wa.me/5353370726?text=Hola%2C%20vi%20su%20web%20y%20quiero%20solicitar%20una%20visita%20t%C3%A9cnica%20para%20paneles%20solares" target="_blank" rel="noopener">Solicitar visita técnica · Cuba</a>
+      <a class="btn btn-ghost" href="mailto:jbpuerto5310@gmail.com">jbpuerto5310@gmail.com</a>
+    </div>
+  </div>
+</section>
+
+<footer>
+  <div class="footer-grid">
+    <div><strong>IPFV &amp; Crédito</strong> · Investigación, Proyecto, Fotovoltaicos y preparación de Créditos</div>
+    <div>Email: <a href="mailto:jbpuerto5310@gmail.com">jbpuerto5310@gmail.com</a></div>
+    <div>WhatsApp: <a href="https://wa.me/50761953913" target="_blank" rel="noopener">+507 6195-3913</a> · <a href="https://wa.me/5353370726" target="_blank" rel="noopener">+53 5337 0726</a></div>
+  </div>
+</footer>
+
+<div class="float-wa">
+  <a class="wa-btn" href="https://wa.me/50761953913?text=Hola%2C%20vi%20su%20web%20y%20quiero%20informaci%C3%B3n%20sobre%20instalaci%C3%B3n%20de%20paneles%20solares" target="_blank" rel="noopener" title="WhatsApp Panamá">
+    <svg viewBox="0 0 32 32"><path d="M16 3C9.4 3 4 8.4 4 15c0 2.1.6 4.1 1.6 5.9L4 29l8.3-1.6c1.7.9 3.6 1.4 5.7 1.4 6.6 0 12-5.4 12-12S22.6 3 16 3zm0 21.8c-1.8 0-3.5-.5-5-1.4l-.4-.2-4.9 1 1-4.8-.3-.4c-1-1.6-1.5-3.4-1.5-5.3C4.9 9.9 9.9 5 16 5s11 4.9 11 11-4.9 8.8-11 8.8zm6.1-8.2c-.3-.2-2-1-2.3-1.1-.3-.1-.5-.2-.7.2-.2.3-.8 1.1-1 1.3-.2.2-.4.3-.7.1-.3-.2-1.4-.5-2.7-1.7-1-.9-1.6-2-1.8-2.3-.2-.3 0-.5.1-.7.1-.2.3-.4.5-.6.2-.2.2-.3.3-.5.1-.2 0-.4 0-.6-.1-.2-.7-1.8-1-2.5-.3-.6-.5-.5-.7-.5h-.6c-.2 0-.6.1-.9.4-.3.3-1.2 1.1-1.2 2.8s1.2 3.2 1.4 3.4c.2.2 2.5 3.9 6 5.4.8.4 1.4.6 1.9.8.8.3 1.5.2 2.1.1.6-.1 2-1 2.3-1.9.3-.9.3-1.7.2-1.9-.1-.2-.3-.3-.6-.4z"/></svg>
+    <span>Panamá</span>
+  </a>
+  <a class="wa-btn" href="https://wa.me/5353370726?text=Hola%2C%20vi%20su%20web%20y%20quiero%20informaci%C3%B3n%20sobre%20instalaci%C3%B3n%20de%20paneles%20solares" target="_blank" rel="noopener" title="WhatsApp Cuba">
+    <svg viewBox="0 0 32 32"><path d="M16 3C9.4 3 4 8.4 4 15c0 2.1.6 4.1 1.6 5.9L4 29l8.3-1.6c1.7.9 3.6 1.4 5.7 1.4 6.6 0 12-5.4 12-12S22.6 3 16 3zm0 21.8c-1.8 0-3.5-.5-5-1.4l-.4-.2-4.9 1 1-4.8-.3-.4c-1-1.6-1.5-3.4-1.5-5.3C4.9 9.9 9.9 5 16 5s11 4.9 11 11-4.9 8.8-11 8.8zm6.1-8.2c-.3-.2-2-1-2.3-1.1-.3-.1-.5-.2-.7.2-.2.3-.8 1.1-1 1.3-.2.2-.4.3-.7.1-.3-.2-1.4-.5-2.7-1.7-1-.9-1.6-2-1.8-2.3-.2-.3 0-.5.1-.7.1-.2.3-.4.5-.6.2-.2.2-.3.3-.5.1-.2 0-.4 0-.6-.1-.2-.7-1.8-1-2.5-.3-.6-.5-.5-.7-.5h-.6c-.2 0-.6.1-.9.4-.3.3-1.2 1.1-1.2 2.8s1.2 3.2 1.4 3.4c.2.2 2.5 3.9 6 5.4.8.4 1.4.6 1.9.8.8.3 1.5.2 2.1.1.6-.1 2-1 2.3-1.9.3-.9.3-1.7.2-1.9-.1-.2-.3-.3-.6-.4z"/></svg>
+    <span>Cuba</span>
+  </a>
+</div>
+
+<script>
+function showTab(id, btn){
+  document.querySelectorAll('.tab-panel').forEach(p=>p.classList.remove('active'));
+  document.querySelectorAll('.tab-btn').forEach(b=>b.classList.remove('active'));
+  document.getElementById('tab-'+id).classList.add('active');
+  if(btn) btn.classList.add('active');
+}
+</script>
+
+</body>
+</html>
